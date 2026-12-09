@@ -1028,3 +1028,21 @@ footer {
   align-items: center;
   width: 100%;
 }
+/* ========================================
+   WEEK 8 — COLLECTIVE INTERACTION
+======================================== */
+
+#week8 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#collective-sketch {
+  display: block;
+  width: 420px;
+  height: 450px;
+  max-width: 100%;
+  border: none;
+  margin: 0 auto;
+}
