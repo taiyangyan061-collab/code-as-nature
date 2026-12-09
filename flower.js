@@ -216,3 +216,154 @@ function windowResized() {
   generateGarden();
 
 }
+
+// ========================================
+// BOTANICAL GRASS
+// ========================================
+
+new p5(function (p) {
+
+  let grasses = [];
+  let growth = 0;
+  let container;
+
+  p.setup = function () {
+
+    container = document.getElementById("grass-container");
+
+    let canvas = p.createCanvas(
+      container.clientWidth,
+      container.clientHeight
+    );
+
+    canvas.parent("grass-container");
+
+    generateGrass();
+  };
+
+  function generateGrass() {
+
+    grasses = [];
+
+    for (let x = 10; x < p.width; x += p.random(18, 50)) {
+
+      grasses.push({
+        x: x,
+     h: p.map(x, 0, p.width, 100, 25) + p.random(-10, 10),
+        bend: p.random(-18, 18),
+        phase: p.random(p.TWO_PI),
+        leaves: p.floor(p.random(3, 6)),
+        seed: p.random() > 0.45
+      });
+
+    }
+  }
+
+  p.draw = function () {
+
+    p.clear();
+
+    growth = p.min(growth + 0.005, 1);
+
+    for (let grass of grasses) {
+
+      let h = grass.h * growth;
+
+      let bend = grass.bend * growth +
+        p.sin(p.frameCount * 0.015 + grass.x * 0.013)
+        * 6 * growth;
+
+      let x = grass.x;
+      let y = p.height - 5;
+
+      // Stem
+
+      p.noFill();
+      p.stroke("#4c8158");
+      p.strokeWeight(1.2);
+
+      p.bezier(
+        x, y,
+        x, y - h * 0.33,
+        x + bend / 3, y - h * 0.66,
+        x + bend, y - h
+      );
+
+      // Delicate leaves
+
+      for (let i = 0; i < grass.leaves; i++) {
+
+        let t = 0.15 + i * 0.13;
+        let lx = x + bend * t * t;
+        let ly = y - h * t;
+
+        let side = i % 2 === 0 ? -1 : 1;
+        let length = h * (0.31 - i * 0.025);
+
+        let tx = lx + side * length * 0.65;
+        let ty = ly - length * 0.76;
+
+        p.stroke(222, 245, 208, 210);
+        p.strokeWeight(0.8);
+
+        p.beginShape();
+
+        p.vertex(lx, ly);
+
+        p.quadraticVertex(
+          lx + side * length * 0.2,
+          ly - length * 0.8,
+          tx, ty
+        );
+
+        p.quadraticVertex(
+          lx + side * length * 0.5,
+          ly - length * 0.25,
+          lx, ly
+        );
+
+        p.endShape(p.CLOSE);
+      }
+
+      // Small seed heads
+
+      if (grass.seed) {
+
+        p.stroke(244, 251, 224, 210);
+        p.strokeWeight(0.7);
+
+        for (let i = 0; i < 8; i++) {
+
+          p.push();
+
+          p.translate(
+            x + bend - i * 0.35 * growth
+              + (i % 2 === 0 ? -3 : 3) * growth,
+            y - h + i * 3.1 * growth
+          );
+
+          p.rotate(i % 2 === 0 ? -0.55 : 0.55);
+
+          p.ellipse(
+            0, 0,
+            4 * growth,
+            10 * growth
+          );
+
+          p.pop();
+        }
+      }
+    }
+  };
+
+  p.windowResized = function () {
+
+    p.resizeCanvas(
+      container.clientWidth,
+      container.clientHeight
+    );
+
+    generateGrass();
+  };
+
+});
