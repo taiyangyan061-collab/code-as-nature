@@ -1047,3 +1047,17 @@ footer {
   border: none;
   margin: 0 auto;
 }
+/* ========================================
+   HOMEPAGE — BOTANICAL GRASS
+======================================== */
+
+#grass-container {
+  width: 100%;
+  height: 120px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#grass-container canvas {
+  display: block;
+}
