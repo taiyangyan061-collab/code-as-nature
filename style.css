@@ -1011,3 +1011,22 @@ footer {
   transform: translateY(35px);
 
 }
+/* ========================================
+   WEEK 10: BECOMING VIRTUAL
+======================================== */
+
+#character-viewer {
+  display: block;
+  width: 100%;
+  height: 70vh;
+  min-height: 400px;
+  max-width: 900px;
+margin: 0 auto;
+}
+
+.ar-button {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  cursor: pointer;
+}
