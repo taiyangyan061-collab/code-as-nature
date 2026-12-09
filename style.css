@@ -1061,3 +1061,25 @@ footer {
 #grass-container canvas {
   display: block;
 }
+/* HOMEPAGE BOTTOM SPACING */
+
+body:has(.home-header) main {
+  padding-bottom: 15px;
+}
+
+body:has(.home-header) .page-nav {
+  padding: 20px 20px;
+}
+
+body:has(.home-header) footer {
+  padding: 10px 40px;
+}
+
+body:has(.home-header) footer p {
+  margin: 0;
+}
+
+.week[href="week13/index.html"] video {
+  aspect-ratio: auto;
+  height: auto;
+}
