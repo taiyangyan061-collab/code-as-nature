@@ -1040,9 +1040,9 @@ footer {
 
 #collective-sketch {
   display: block;
-  width: 420px;
-  height: 450px;
+  width: 440px;
+  height: 500px;
   max-width: 100%;
-  border: none;
   margin: 0 auto;
+  border: none;
 }
