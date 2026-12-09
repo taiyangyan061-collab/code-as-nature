@@ -229,14 +229,20 @@ new p5(function (p) {
 
   p.setup = function () {
 
-    container = document.getElementById("grass-container");
+ container = document.getElementById("grass-container");
 
-    let canvas = p.createCanvas(
-      container.clientWidth,
-      container.clientHeight
-    );
+if (!container) {
+  container = document.createElement("div");
+  container.id = "grass-container";
+  document.body.appendChild(container);
+}
 
-    canvas.parent("grass-container");
+   let canvas = p.createCanvas(
+  container.clientWidth || p.windowWidth,
+  container.clientHeight || 120
+);
+
+canvas.parent("grass-container");
 
     generateGrass();
   };
