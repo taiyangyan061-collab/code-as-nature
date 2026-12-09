@@ -1,0 +1,13 @@
+#character-viewer {
+  display: block;
+  width: 100% !important;
+  height: 80vh;
+  margin: 0 auto;
+}
+
+.ar-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
